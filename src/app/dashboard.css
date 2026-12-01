@@ -1,0 +1,350 @@
+/* ダッシュボードの見出しと巡回案内 */
+.dashboard-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.date-tag {
+  display: inline-flex;
+  flex: none;
+  min-height: 38px;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfdfb;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.date-tag span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 450;
+}
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr);
+  min-height: 230px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #235842;
+  border-radius: 19px;
+  background: linear-gradient(110deg, #164436 30%, #24654e 100%);
+  color: #f6f9ec;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 23px clamp(19px, 3vw, 34px);
+}
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #c6e2c9;
+  font-size: 13px;
+  font-weight: 650;
+}
+.hero h2 {
+  font-size: clamp(24px, 3.8vw, 42px);
+  font-weight: 760;
+  line-height: 1.25;
+}
+.hero-button {
+  min-height: 46px;
+  background: #dcf0c7;
+  color: #154632;
+}
+.hero-button:hover {
+  background: #eaf8dd;
+}
+.hero .button:focus-visible {
+  outline-color: #dcf0c7;
+}
+
+.hero-plan {
+  position: absolute;
+  inset: 0 0 0 48%;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #245a4500, #255d4a50),
+    repeating-linear-gradient(90deg, transparent 0 22px, #d0edd017 22px 23px),
+    repeating-linear-gradient(0deg, transparent 0 22px, #d0edd017 22px 23px);
+  mask-image: linear-gradient(90deg, transparent, black 28%);
+}
+
+.plan-sheet {
+  position: absolute;
+  inset: 12% 11% 12% 14%;
+  transform: rotate(-8deg) skewX(-9deg);
+  border: 1px solid #b6ddad73;
+  border-radius: 12px;
+  background: #d0edd00e;
+  box-shadow: 0 0 38px #152e2750;
+}
+
+.plan-room {
+  position: absolute;
+  border: 1px solid #bef1bf75;
+  border-radius: 4px;
+  background: #d0edd011;
+}
+.plan-room-a {
+  inset: 12% 59% 53% 7%;
+}
+.plan-room-b {
+  inset: 12% 28% 53% 43%;
+}
+.plan-room-c {
+  inset: 58% 43% 10% 7%;
+}
+.plan-room-d {
+  inset: 12% 7% 10% 74%;
+}
+
+.plan-route {
+  position: absolute;
+  inset: 31% 14% 25% 17%;
+  border-bottom: 2px dashed #cdeba2;
+  border-right: 2px dashed #cdeba2;
+  border-radius: 0 0 4px;
+}
+.plan-route i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #d8f6b1;
+  border-radius: 50%;
+  background: #3f6f52;
+}
+.plan-route i:nth-child(1) {
+  bottom: -5px;
+  left: 0;
+}
+.plan-route i:nth-child(2) {
+  bottom: -5px;
+  left: 48%;
+}
+.plan-route i:nth-child(3) {
+  right: -5px;
+  bottom: -5px;
+}
+.plan-route i:nth-child(4) {
+  right: -5px;
+  top: 0;
+}
+.plan-mark {
+  position: absolute;
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  top: 24%;
+  right: 7%;
+  transform: rotate(8deg) skewX(9deg);
+  border: 1px solid #bce1aa;
+  border-radius: 10px;
+  background: #d5edb9;
+  color: #1b4837;
+}
+
+/* 件数カードと対応一覧 */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+.stat-card {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.stat-card:hover {
+  border-color: #8dae97;
+}
+.stat-label {
+  margin-top: 2px;
+  color: #41564a;
+  font-size: 13px;
+  font-weight: 670;
+}
+.stat-line {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.stat-line strong {
+  color: var(--ink);
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-line svg {
+  margin-left: auto;
+  align-self: center;
+  color: #517b64;
+}
+.tile-icon {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border-radius: 8px;
+}
+.tone-green {
+  background: var(--mint);
+  color: var(--green);
+}
+.tone-red {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.tone-amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.dashboard-list {
+  padding: 0;
+  list-style: none;
+}
+.round-summary,
+.finding-row {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.round-summary p {
+  margin: 3px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.progress-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 7px;
+  appearance: none;
+  border: 0;
+  border-radius: 5px;
+  background: #e2ebe3;
+  accent-color: #428360;
+}
+progress::-webkit-progress-bar {
+  border-radius: 5px;
+  background: #e2ebe3;
+}
+progress::-webkit-progress-value {
+  border-radius: 5px;
+  background: #428360;
+}
+progress::-moz-progress-bar {
+  border-radius: 5px;
+  background: #428360;
+}
+.progress-line span {
+  flex: none;
+}
+
+.finding-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+.finding-copy p {
+  color: #394f43;
+  font-size: 13px;
+}
+.finding-copy small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.finding-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0;
+  color: var(--red);
+}
+#today-rounds,
+#important-findings,
+#open-findings,
+#overdue-findings {
+  scroll-margin-top: 12px;
+}
+
+@media (max-width: 710px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 510px) {
+  .dashboard-heading {
+    display: grid;
+    justify-items: start;
+    gap: 5px;
+  }
+  .date-tag {
+    min-height: 29px;
+    padding: 3px 7px;
+    font-size: 12px;
+  }
+  .hero {
+    min-height: 190px;
+    border-radius: 14px;
+  }
+  .hero-content {
+    grid-column: 1 / -1;
+    padding-block: 17px;
+  }
+  .hero-plan {
+    inset-inline-start: 46%;
+    opacity: 0.75;
+  }
+  .plan-sheet {
+    inset-inline: 11% -14%;
+  }
+  .plan-mark {
+    right: 25%;
+  }
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .stat-card {
+    padding: 9px 11px;
+    gap: 3px;
+  }
+}

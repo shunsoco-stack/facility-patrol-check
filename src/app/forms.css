@@ -1,0 +1,367 @@
+/* フォームと入力欄 */
+.form-panel {
+  max-width: 690px;
+}
+.form-stack {
+  display: grid;
+  min-width: 0;
+  gap: 14px;
+}
+.form-panel > .form-stack,
+.form-panel > .button-row {
+  margin-top: 14px;
+}
+.field,
+.field-pair {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+.field {
+  font-size: 14px;
+  font-weight: 690;
+}
+.field-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 7px 9px;
+  border: 1px solid #b9cbbf;
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font-weight: 450;
+}
+.field textarea {
+  resize: vertical;
+}
+.field-help {
+  color: var(--muted);
+  font-size: 13px;
+}
+.check-field {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.check-field input,
+.status-choice input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--green);
+}
+
+/* 履歴と横スクロールする表 */
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 11px;
+}
+
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  background: #f0f5f1;
+  color: #3a5145;
+  font-size: 13px;
+}
+tbody tr:last-child > * {
+  border-bottom: 0;
+}
+tbody th,
+tbody td {
+  font-size: 14px;
+}
+tbody td time {
+  white-space: nowrap;
+}
+
+/* 巡回記録と是正 */
+.progress-panel progress {
+  width: 100%;
+}
+.progress-panel strong {
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.entry-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+.entry-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0;
+  align-items: start;
+  gap: 11px;
+  scroll-margin-block: 15px 75px;
+}
+.entry-summary {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 10px;
+}
+.point-number {
+  min-width: 36px;
+  max-width: 10ch;
+  flex: none;
+  padding: 4px 5px;
+  border-radius: 7px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 750;
+  text-align: center;
+}
+.entry-location {
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.entry-summary .chip-row {
+  margin-top: 6px;
+}
+.entry-body,
+.resolution {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 10px;
+  min-width: 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.resolution {
+  margin-top: 4px;
+}
+.resolution p {
+  min-width: 0;
+}
+.resolve-form {
+  align-items: end;
+}
+.resolve-form .field {
+  flex: 1 1 190px;
+}
+.resolved {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 14px;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+legend {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 710;
+}
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.status-choice {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid #c8d6cc;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.status-selected {
+  border-color: #56876b;
+  background: #edf5ee;
+}
+.completion-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.completion-panel p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 点検マスタと順路の並べ替え */
+.master-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.line-list {
+  padding: 0;
+  list-style: none;
+}
+.line-list > li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.line-list > li:last-child {
+  border-bottom: 0;
+}
+.master-list > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+}
+.master-item-copy p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.master-item-copy .chip-row {
+  margin-top: 5px;
+}
+.route-list ol {
+  padding-inline-start: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  list-style: decimal;
+}
+.route-list ol li {
+  margin-bottom: 3px;
+}
+.ordered-points {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  list-style: none;
+}
+.ordered-points li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 1px 6px 1px 9px;
+  border-radius: 8px;
+  background: #f0f5f1;
+  font-size: 13px;
+}
+.order-actions {
+  display: flex;
+  flex: none;
+}
+
+/* バックアップ・詳細・確認ダイアログ */
+.form-panel > .file-control {
+  margin-top: 14px;
+}
+.info-panel {
+  max-width: 730px;
+}
+.info-list {
+  display: grid;
+  gap: 0;
+  margin-bottom: 15px;
+}
+.info-list > div {
+  display: grid;
+  grid-template-columns: minmax(72px, 1fr) 3fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.info-list dt {
+  font-weight: 730;
+}
+.info-list dd {
+  color: var(--muted);
+}
+.form-panel > p {
+  margin-top: 7px;
+}
+
+dialog {
+  position: fixed;
+  inset: 0;
+  width: min(460px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 23px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 18px 55px #172b2360;
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: #12241fb3;
+}
+dialog h2 {
+  font-size: 19px;
+  font-weight: 750;
+}
+.dialog-copy {
+  margin: 10px 0 16px;
+  color: var(--muted);
+}
+.dialog-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 740px) {
+  .master-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .field input,
+  .field select,
+  .field textarea {
+    font-size: 16px;
+  }
+  .status-choice {
+    gap: 4px;
+    padding-inline: 5px;
+    font-size: 12px;
+  }
+  .status-choice input {
+    width: 16px;
+    height: 16px;
+  }
+  .entry-card {
+    gap: 7px;
+  }
+}
